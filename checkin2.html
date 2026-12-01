@@ -6,6 +6,136 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Check-In 2 | Dixie's Dog Feeder</title>
   <link rel="stylesheet" href="style.css">
+
+  <style>
+    .project-images {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .project-images img {
+      width: 46%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .figure-caption {
+      text-align: center;
+      font-style: italic;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .project-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    .project-table th {
+      background: #f3dce6;
+      color: #533344;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .project-table td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .arduino-code {
+      background: #faf0f4;
+      color: #333;
+      padding: 22px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .led-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .led-card {
+      background: #faf0f4;
+      color: #533344;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .led-light {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+    }
+
+    .red-light {
+      background: #e53935;
+      box-shadow: 0 0 15px #e5393570;
+    }
+
+    .yellow-light {
+      background: #eab308;
+      box-shadow: 0 0 15px #eab30870;
+    }
+
+    .green-light {
+      background: #22c55e;
+      box-shadow: 0 0 15px #22c55e70;
+    }
+
+    .algorithm-box {
+      max-width: 450px;
+      margin: 25px auto;
+      text-align: center;
+    }
+
+    .algorithm-step {
+      background: #faf0f4;
+      color: #533344;
+      border: 2px solid #d8a0b5;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .algorithm-arrow {
+      font-size: 26px;
+      margin: 8px;
+    }
+
+    .video-placeholder {
+      border: 2px dashed #d8a0b5;
+      border-radius: 12px;
+      padding: 35px;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .status-note {
+      background: #faf0f4;
+      color: #533344;
+      border-left: 4px solid #d8a0b5;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .project-images img {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 
 <body class="milestone-page">
@@ -22,38 +152,55 @@
     Mechatronics I Final Project | November 30, 2026
   </p>
 
+
   <!-- PROJECT PROGRESS -->
 
   <section class="milestone-card">
+
     <h2>Project Progress</h2>
 
     <p>
-      Since my first check-in, I have completed the assembly
-      of my dog feeder, made several adjustments to my
-      original design, and continued developing the Arduino
-      code that controls the dispensing mechanism.
+      Since my first check-in, I have completed the
+      assembly of my dog feeder, made several changes
+      to my original mechanical design, and continued
+      developing the Arduino code that controls the
+      dispensing mechanism.
     </p>
 
     <p>
-      My main focus this week was getting the mechanical
-      components and electronics to work together. I wanted
-      to be able to press a button to open the sliding gate,
-      allow food to fall into the bowl, and press the same
-      button again to close the gate.
+      My initial goal was to get the servo motor and
+      sliding gate working together using a single
+      push button. I was able to successfully program
+      the Arduino so that pressing the button once
+      opens the gate and pressing it again closes
+      the gate.
     </p>
 
     <p>
-      I was able to successfully accomplish this and now
-      have a functioning prototype that I can continue
-      testing and improving before my final presentation.
+      Now that the basic dispensing mechanism is
+      functioning, I am focusing more heavily on
+      the electronics and programming portions of
+      my project. I have developed an updated control
+      algorithm that incorporates an ultrasonic sensor,
+      LED indicators, and more controlled servo movement.
     </p>
+
+    <div class="status-note">
+      <strong>Current Status:</strong>
+      The mechanical assembly and original push-button
+      control system have been successfully tested.
+      The expanded electronic system and updated Arduino
+      code are the next stage of development.
+    </div>
+
   </section>
 
 
-  <!-- DESIGN CHANGES -->
+  <!-- MECHANICAL DESIGN -->
 
   <section class="milestone-card">
-    <h2>Design Refinements</h2>
+
+    <h2>Mechanical Design Refinements</h2>
 
     <h3>Sliding Gate Redesign</h3>
 
@@ -66,32 +213,28 @@
     </p>
 
     <p>
-      This change reduced the amount of movement needed
-      to uncover the food opening. I also addressed
-      an alignment issue with the pinion gear that
-      affected how smoothly the gate moved.
+      This change reduced the amount of movement
+      needed to uncover the food opening. I also
+      identified an alignment issue with the pinion
+      gear that affected the movement of the gate.
     </p>
 
-    <div style="text-align:center; margin:20px 0;">
+    <div class="project-images">
 
       <img
         src="https://github.com/user-attachments/assets/e0e799f3-5587-4767-bff7-b7e66a958eb0"
-        alt="Original sliding gate"
-        style="width:47%; border-radius:10px;">
+        alt="Original sliding gate">
 
       <img
         src="https://github.com/user-attachments/assets/e2eef759-7fa2-4126-a6c9-21192dfb305a"
-        alt="Updated sliding gate"
-        style="width:47%; border-radius:10px;">
-
-      <p>
-        <em>
-          Original sliding gate (left) and redesigned
-          sliding gate (right).
-        </em>
-      </p>
+        alt="Redesigned sliding gate">
 
     </div>
+
+    <p class="figure-caption">
+      Original sliding gate (left) and redesigned
+      sliding gate (right).
+    </p>
 
     <h3>Servo Motor Mounting Bracket</h3>
 
@@ -102,30 +245,325 @@
     </p>
 
     <p>
-      I designed a mounting bracket that attaches
-      to the laser-cut structure and provides a
-      secure location for the servo motor and gate.
-      This helped improve the alignment and stability
-      of the dispensing mechanism.
+      I designed a custom mounting bracket in SolidWorks
+      that attaches to the laser-cut structure and
+      provides a secure mounting location for the
+      servo motor and sliding gate.
     </p>
 
-    <div style="text-align:center; margin:20px 0;">
+    <p>
+      This component helps maintain alignment between
+      the rack and pinion while still allowing food
+      to pass through the opening.
+    </p>
+
+    <div class="project-images">
 
       <img
         src="https://github.com/user-attachments/assets/83c8d2ec-9e5a-44be-b605-8194f14d8ad5"
-        alt="Servo mounting bracket"
-        style="width:47%; border-radius:10px;">
+        alt="Servo mounting bracket">
 
       <img
         src="https://github.com/user-attachments/assets/3b227fde-052a-44e5-98da-1d15b0f58ffd"
-        alt="Underside of mounting bracket"
-        style="width:47%; border-radius:10px;">
+        alt="Underside of servo mounting bracket">
+
+    </div>
+
+    <p class="figure-caption">
+      Updated mounting bracket for the servo motor
+      and sliding gate mechanism.
+    </p>
+
+  </section>
+
+
+  <!-- UPDATED ELECTRONICS -->
+
+  <section class="milestone-card">
+
+    <h2>Updated Electronic System</h2>
+
+    <p>
+      My original electronic system consisted of
+      an Arduino, a servo motor, and a push button.
+      Although this was enough to operate the
+      dispensing mechanism, I wanted to expand
+      the system to incorporate additional
+      mechatronic components.
+    </p>
+
+    <p>
+      The updated design will use an ultrasonic
+      distance sensor to determine whether the
+      food bowl is present underneath the feeder.
+      This will prevent food from being intentionally
+      dispensed when the bowl is missing.
+    </p>
+
+    <p>
+      I also decided to incorporate three LED
+      indicators to provide visual feedback
+      about the current operating state of
+      the feeder.
+    </p>
+
+    <h3>LED Status Indicators</h3>
+
+    <div class="led-grid">
+
+      <div class="led-card">
+
+        <div class="led-light red-light"></div>
+
+        <h3>Red LED</h3>
+
+        <p>
+          Gate closed and feeder ready.
+        </p>
+
+      </div>
+
+      <div class="led-card">
+
+        <div class="led-light yellow-light"></div>
+
+        <h3>Yellow LED</h3>
+
+        <p>
+          Food bowl missing or not detected.
+        </p>
+
+      </div>
+
+      <div class="led-card">
+
+        <div class="led-light green-light"></div>
+
+        <h3>Green LED</h3>
+
+        <p>
+          Gate opening or open for dispensing.
+        </p>
+
+      </div>
+
+    </div>
+
+    <p>
+      These indicators will make it easier to
+      understand what the Arduino is doing without
+      needing to connect it to a computer or
+      monitor the serial output.
+    </p>
+
+    <h3>Updated Component List</h3>
+
+    <ul>
+      <li>Arduino microcontroller</li>
+      <li>Servo motor</li>
+      <li>HC-SR04 ultrasonic distance sensor</li>
+      <li>Push button</li>
+      <li>Red LED</li>
+      <li>Yellow LED</li>
+      <li>Green LED</li>
+      <li>Three 330-ohm resistors</li>
+      <li>Breadboard</li>
+      <li>Connecting wires</li>
+      <li>Suitable regulated power supply</li>
+    </ul>
+
+  </section>
+
+
+  <!-- SENSOR INTEGRATION -->
+
+  <section class="milestone-card">
+
+    <h2>Ultrasonic Sensor Integration</h2>
+
+    <p>
+      The purpose of adding an ultrasonic sensor
+      is to determine whether Dixie's food bowl
+      is underneath the dispensing mechanism.
+    </p>
+
+    <p>
+      The sensor works by transmitting an ultrasonic
+      sound pulse and measuring the amount of time
+      it takes for the reflected pulse to return.
+      The Arduino uses this time measurement to
+      calculate the distance between the sensor
+      and the detected object.
+    </p>
+
+    <h3>Distance Calculation</h3>
+
+    <div class="algorithm-step"
+      style="text-align:center; margin:20px 0;">
+
+      <strong>Distance = (Time × Speed of Sound) / 2</strong>
 
       <p>
-        <em>
-          Updated mounting bracket for the servo
-          motor and sliding gate mechanism.
-        </em>
+        Distance (cm) = Duration (µs) × 0.0343 / 2
+      </p>
+
+    </div>
+
+    <p>
+      The time is divided by two because the
+      ultrasonic pulse travels from the sensor
+      to the object and then back to the sensor.
+    </p>
+
+    <p>
+      For my initial code, I selected a provisional
+      detection range of 2 to 15 centimeters.
+      If the sensor detects an object within this
+      range, the Arduino will interpret it as
+      the bowl being present.
+    </p>
+
+    <p>
+      I will need to adjust this range after
+      installing the sensor and collecting
+      actual distance measurements with and
+      without the food bowl in place.
+    </p>
+
+    <p>
+      If the bowl is removed while food is being
+      dispensed, the updated code will command
+      the servo motor to close the sliding gate.
+      This is intended to reduce unnecessary
+      food waste.
+    </p>
+
+  </section>
+
+
+  <!-- PIN ASSIGNMENTS -->
+
+  <section class="milestone-card">
+
+    <h2>Arduino Pin Assignments</h2>
+
+    <p>
+      I selected additional digital pins for
+      the LEDs and ultrasonic sensor while
+      maintaining the original pin assignments
+      for the servo motor and push button.
+    </p>
+
+    <table class="project-table">
+
+      <tr>
+        <th>Component</th>
+        <th>Arduino Pin</th>
+        <th>Function</th>
+      </tr>
+
+      <tr>
+        <td>Push Button</td>
+        <td>2</td>
+        <td>Digital Input</td>
+      </tr>
+
+      <tr>
+        <td>Red LED</td>
+        <td>3</td>
+        <td>Digital Output</td>
+      </tr>
+
+      <tr>
+        <td>Yellow LED</td>
+        <td>4</td>
+        <td>Digital Output</td>
+      </tr>
+
+      <tr>
+        <td>Green LED</td>
+        <td>5</td>
+        <td>Digital Output</td>
+      </tr>
+
+      <tr>
+        <td>Ultrasonic TRIG</td>
+        <td>6</td>
+        <td>Digital Output</td>
+      </tr>
+
+      <tr>
+        <td>Ultrasonic ECHO</td>
+        <td>7</td>
+        <td>Digital Input</td>
+      </tr>
+
+      <tr>
+        <td>Servo Motor</td>
+        <td>9</td>
+        <td>Servo Control Signal</td>
+      </tr>
+
+    </table>
+
+    <h3>Circuit Connections</h3>
+
+    <ul>
+      <li>
+        Connect the push button between digital
+        pin 2 and ground using INPUT_PULLUP.
+      </li>
+
+      <li>
+        Connect each LED anode to its assigned
+        digital pin through a separate 330-ohm
+        resistor.
+      </li>
+
+      <li>
+        Connect each LED cathode to ground.
+      </li>
+
+      <li>
+        Connect the ultrasonic sensor VCC to 5V
+        and GND to ground.
+      </li>
+
+      <li>
+        Connect the ultrasonic sensor TRIG and
+        ECHO pins to digital pins 6 and 7.
+      </li>
+
+      <li>
+        Connect the servo signal wire to
+        digital pin 9.
+      </li>
+
+      <li>
+        Power the servo using a regulated supply
+        appropriate for its voltage and current
+        requirements.
+      </li>
+
+      <li>
+        Connect the Arduino and external servo
+        supply grounds together.
+      </li>
+    </ul>
+
+    <h3>Circuit Diagram</h3>
+
+    <!-- ADD HAND-DRAWN CIRCUIT DIAGRAM HERE -->
+
+    <div class="video-placeholder">
+
+      <strong>Updated Circuit Diagram</strong>
+
+      <p>
+        A hand-drawn circuit diagram showing
+        the Arduino, servo motor, ultrasonic
+        sensor, push button, LEDs, and resistors
+        will be added after assembly.
       </p>
 
     </div>
@@ -133,71 +571,42 @@
   </section>
 
 
-  <!-- ARDUINO PROGRAMMING -->
+  <!-- ARDUINO DEVELOPMENT -->
 
   <section class="milestone-card">
-    <h2>Arduino Programming</h2>
+
+    <h2>Arduino Code Development</h2>
 
     <p>
-      A large portion of my time during this check-in
-      was spent writing and testing the Arduino code.
-      I wanted to control the entire dispensing mechanism
-      using a single push button.
+      A large portion of my time during this
+      check-in has been spent developing the
+      control algorithm for my dog feeder.
     </p>
 
     <p>
-      Instead of having one button to open the gate and
-      another button to close it, I wanted the Arduino
-      to remember the current state of the gate and
-      determine what action to take the next time
-      the button was pressed.
+      My original code allowed the gate to open
+      and close using a single push button.
+      However, the original program did not
+      consider whether the food bowl was present,
+      and the servo motor moved faster than
+      I wanted it to.
     </p>
 
-    <h3>Electronic Components</h3>
+    <p>
+      To address these issues, I developed an
+      expanded version of the Arduino code that
+      combines the original push-button logic
+      with sensor readings, LED indicators,
+      and gradual servo movement.
+    </p>
 
-    <ul>
-      <li>Arduino microcontroller</li>
-      <li>Servo motor</li>
-      <li>Push button</li>
-      <li>Connecting wires</li>
-      <li>Power supply</li>
-    </ul>
+    <h3>Original Arduino Code</h3>
 
-    <h3>Pin Assignments</h3>
+    <pre class="arduino-code"><code>// Dixie's Automatic Dog Feeder
+// Original push-button control
+// Developed with assistance from OpenAI ChatGPT
 
-    <table style="width:100%; border-collapse:collapse; text-align:left;">
-
-      <tr style="border-bottom:2px solid #d8a0b5;">
-        <th style="padding:10px;">Component</th>
-        <th style="padding:10px;">Pin</th>
-        <th style="padding:10px;">Function</th>
-      </tr>
-
-      <tr style="border-bottom:1px solid #ddd;">
-        <td style="padding:10px;">Push Button</td>
-        <td style="padding:10px;">Digital Pin 2</td>
-        <td style="padding:10px;">Input</td>
-      </tr>
-
-      <tr>
-        <td style="padding:10px;">Servo Motor</td>
-        <td style="padding:10px;">Digital Pin 9</td>
-        <td style="padding:10px;">Output</td>
-      </tr>
-
-    </table>
-
-    <h3>Current Arduino Code</h3>
-
-    <pre style="
-      background:#f8edf2;
-      color:#333;
-      padding:20px;
-      border-radius:12px;
-      overflow-x:auto;
-      font-size:14px;
-      line-height:1.6;
-    "><code>#include &lt;Servo.h&gt;
+#include &lt;Servo.h&gt;
 
 Servo gateServo;
 
@@ -222,7 +631,8 @@ void loop() {
 
   int buttonState = digitalRead(buttonPin);
 
-  if (buttonState == LOW &amp;&amp; lastButtonState == HIGH) {
+  if (buttonState == LOW &amp;&amp;
+      lastButtonState == HIGH) {
 
     gateOpen = !gateOpen;
 
@@ -238,73 +648,486 @@ void loop() {
   lastButtonState = buttonState;
 }</code></pre>
 
-    <h3>Code Explanation</h3>
-
-    <h4>1. Servo Library and Pin Assignments</h4>
-
     <p>
-      I started by including the Servo library, which
-      allows the Arduino to control the angular position
-      of the servo motor. I assigned the servo motor
-      to digital pin 9 and the push button to digital
-      pin 2.
+      This version of the code was used to
+      successfully test the basic functionality
+      of the sliding gate mechanism.
     </p>
 
-    <h4>2. Defining the Servo Positions</h4>
+    <h3>Updated Arduino Code</h3>
 
     <p>
-      I defined two positions for the servo motor.
-      The closed position is set to 0 degrees and
-      the open position is set to 180 degrees.
-      These positions determine how far the servo
-      rotates to move the sliding gate.
+      The following version incorporates the
+      additional electronic components and
+      updated control algorithm that I plan
+      to implement and test before my final
+      project submission.
     </p>
 
-    <h4>3. Remembering the Gate Position</h4>
+    <pre class="arduino-code"><code>/*
+  Dixie's Automatic Dog Feeder
+  Mechatronics I Final Project
+  Kaileigh Hill
+
+  Updated Control Algorithm
+
+  Features:
+  - Push-button gate control
+  - Ultrasonic bowl detection
+  - Red, yellow, and green LEDs
+  - Gradual servo movement
+  - Automatic closing if bowl is removed
+  - Serial monitor feedback
+
+  Developed with programming assistance
+  from OpenAI ChatGPT.
+*/
+
+#include &lt;Servo.h&gt;
+
+Servo gateServo;
+
+// Pin assignments
+const int buttonPin = 2;
+const int redLED = 3;
+const int yellowLED = 4;
+const int greenLED = 5;
+const int trigPin = 6;
+const int echoPin = 7;
+const int servoPin = 9;
+
+// Servo positions
+const int closedPosition = 0;
+const int openPosition = 180;
+
+// Servo movement settings
+const unsigned long servoInterval = 15;
+
+int currentPosition = closedPosition;
+int targetPosition = closedPosition;
+
+unsigned long lastServoTime = 0;
+
+// Ultrasonic sensor settings
+const float minimumDistance = 2.0;
+const float maximumDistance = 15.0;
+
+float distance = -1;
+
+bool bowlPresent = false;
+bool gateOpen = false;
+
+// Sensor sampling
+const unsigned long sensorInterval = 100;
+unsigned long lastSensorTime = 0;
+
+// Button debounce settings
+const unsigned long debounceDelay = 50;
+
+int lastReading = HIGH;
+int stableButtonState = HIGH;
+
+unsigned long lastDebounceTime = 0;
+
+
+// MEASURE DISTANCE
+
+float measureDistance() {
+
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+
+  digitalWrite(trigPin, LOW);
+
+  unsigned long duration =
+    pulseIn(echoPin, HIGH, 25000UL);
+
+  // No valid echo detected
+  if (duration == 0) {
+    return -1;
+  }
+
+  return duration * 0.0343 / 2.0;
+}
+
+
+// UPDATE LED INDICATORS
+
+void updateLEDs() {
+
+  if (!bowlPresent) {
+
+    digitalWrite(redLED, LOW);
+    digitalWrite(yellowLED, HIGH);
+    digitalWrite(greenLED, LOW);
+
+  } else if (gateOpen ||
+             currentPosition != closedPosition) {
+
+    digitalWrite(redLED, LOW);
+    digitalWrite(yellowLED, LOW);
+    digitalWrite(greenLED, HIGH);
+
+  } else {
+
+    digitalWrite(redLED, HIGH);
+    digitalWrite(yellowLED, LOW);
+    digitalWrite(greenLED, LOW);
+  }
+}
+
+
+// UPDATE BOWL DETECTION
+
+void updateSensor() {
+
+  if (millis() - lastSensorTime
+      &gt;= sensorInterval) {
+
+    lastSensorTime = millis();
+
+    distance = measureDistance();
+
+    bowlPresent =
+      distance &gt;= minimumDistance &amp;&amp;
+      distance &lt;= maximumDistance;
+
+    // Close gate if bowl is missing
+    if (!bowlPresent) {
+
+      gateOpen = false;
+      targetPosition = closedPosition;
+    }
+
+    Serial.print("Distance: ");
+    Serial.print(distance);
+    Serial.print(" cm | Bowl: ");
+
+    if (bowlPresent) {
+      Serial.print("Present");
+    } else {
+      Serial.print("Not detected");
+    }
+
+    Serial.print(" | Gate command: ");
+
+    if (gateOpen) {
+      Serial.println("Open");
+    } else {
+      Serial.println("Closed");
+    }
+  }
+}
+
+
+// READ PUSH BUTTON
+
+void updateButton() {
+
+  int reading = digitalRead(buttonPin);
+
+  if (reading != lastReading) {
+    lastDebounceTime = millis();
+  }
+
+  if (millis() - lastDebounceTime
+      &gt;= debounceDelay) {
+
+    if (reading != stableButtonState) {
+
+      stableButtonState = reading;
+
+      if (stableButtonState == LOW) {
+
+        // Close gate if already open
+        if (gateOpen) {
+
+          gateOpen = false;
+          targetPosition = closedPosition;
+
+        // Only open if bowl is detected
+        } else if (bowlPresent) {
+
+          gateOpen = true;
+          targetPosition = openPosition;
+
+        } else {
+
+          gateOpen = false;
+          targetPosition = closedPosition;
+
+          Serial.println(
+            "Cannot dispense: bowl missing."
+          );
+        }
+      }
+    }
+  }
+
+  lastReading = reading;
+}
+
+
+// GRADUAL SERVO MOVEMENT
+
+void updateServo() {
+
+  if (millis() - lastServoTime
+      &gt;= servoInterval) {
+
+    lastServoTime = millis();
+
+    if (currentPosition &lt; targetPosition) {
+
+      currentPosition++;
+      gateServo.write(currentPosition);
+
+    } else if (currentPosition &gt; targetPosition) {
+
+      currentPosition--;
+      gateServo.write(currentPosition);
+    }
+  }
+}
+
+
+// INITIAL SETUP
+
+void setup() {
+
+  Serial.begin(9600);
+
+  pinMode(buttonPin, INPUT_PULLUP);
+
+  pinMode(redLED, OUTPUT);
+  pinMode(yellowLED, OUTPUT);
+  pinMode(greenLED, OUTPUT);
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  digitalWrite(trigPin, LOW);
+
+  gateServo.attach(servoPin);
+  gateServo.write(closedPosition);
+
+  updateLEDs();
+
+  Serial.println("Dixie's Dog Feeder Ready");
+}
+
+
+// MAIN CONTROL LOOP
+
+void loop() {
+
+  updateSensor();
+
+  updateButton();
+
+  updateServo();
+
+  updateLEDs();
+}</code></pre>
+
+    <div class="status-note">
+
+      <strong>Code Development Status:</strong>
+
+      This expanded code has been prepared for
+      the updated electronic system. The sensor
+      detection range, servo endpoints, and
+      movement speed will need to be verified
+      through physical testing.
+
+    </div>
+
+  </section>
+
+
+  <!-- CODE EXPLANATION -->
+
+  <section class="milestone-card">
+
+    <h2>Updated Code Explanation</h2>
+
+    <h3>1. Pin Assignments and Initialization</h3>
 
     <p>
-      I created a Boolean variable called gateOpen
-      to keep track of the commanded state of the
-      gate. When the program first starts, this
-      variable is set to false because the gate
-      is commanded to its closed position.
+      I started by defining the digital pins
+      for each electronic component. The
+      push button and ultrasonic echo pin
+      are configured as inputs, while the
+      LEDs and ultrasonic trigger pin are
+      configured as outputs.
     </p>
 
     <p>
-      Each time the button is pressed, the Boolean
-      variable switches to its opposite value.
-      This allows the same button to control both
-      opening and closing the gate.
+      The servo motor is controlled through
+      the Servo library, which allows the
+      Arduino to command a specific angular
+      position.
     </p>
 
-    <h4>4. Detecting the Button Input</h4>
+    <h3>2. Sensor Measurements</h3>
 
     <p>
-      I used INPUT_PULLUP when setting up the
-      push button. This means that the Arduino
-      reads HIGH when the button is released
-      and LOW when the button is pressed.
-    </p>
-
-    <p>
-      The program compares the current button state
-      to its previous state so that the servo only
-      changes positions when a new button press
-      is detected.
-    </p>
-
-    <h4>5. Reducing Unwanted Button Inputs</h4>
-
-    <p>
-      I included a short delay of 50 milliseconds
-      to help reduce unwanted inputs caused by
-      mechanical button bounce.
+      I created a separate function called
+      measureDistance() to calculate the
+      distance measured by the ultrasonic
+      sensor.
     </p>
 
     <p>
-      Without accounting for button bounce, a single
-      button press could potentially be interpreted
-      as multiple inputs.
+      The function sends a short trigger
+      pulse and measures the duration of
+      the returning echo. This measurement
+      is converted into centimeters.
+    </p>
+
+    <p>
+      The Arduino then compares the measured
+      distance to the selected detection
+      range to determine whether the food
+      bowl is present.
+    </p>
+
+    <h3>3. Boolean Variables</h3>
+
+    <p>
+      I used two Boolean variables called
+      bowlPresent and gateOpen to keep track
+      of the current operating conditions
+      of the feeder.
+    </p>
+
+    <p>
+      The bowlPresent variable determines
+      whether the sensor detects the bowl,
+      while gateOpen represents whether
+      the gate has been commanded to open.
+    </p>
+
+    <p>
+      These variables allow the Arduino
+      to make decisions based on multiple
+      conditions instead of responding
+      only to the push button.
+    </p>
+
+    <h3>4. Button Debouncing</h3>
+
+    <p>
+      In my original code, I used a short
+      delay to help prevent unwanted button
+      inputs caused by mechanical bouncing.
+    </p>
+
+    <p>
+      In the updated code, I used millis()
+      to determine whether the button state
+      has remained stable for at least
+      50 milliseconds.
+    </p>
+
+    <p>
+      This allows the Arduino to continue
+      monitoring the other components
+      instead of stopping the entire program
+      while waiting for the button.
+    </p>
+
+    <h3>5. Gradual Servo Movement</h3>
+
+    <p>
+      One issue I noticed during my original
+      testing was that the servo motor moved
+      faster than I wanted it to.
+    </p>
+
+    <p>
+      To address this, I introduced a current
+      position and a target position. Instead
+      of immediately commanding the servo
+      to move to its final position, the
+      Arduino changes the commanded angle
+      one degree at a time.
+    </p>
+
+    <p>
+      I selected an initial interval of
+      15 milliseconds between each angular
+      increment. This produces a commanded
+      movement time of approximately
+      2.7 seconds for a full 180-degree
+      rotation.
+    </p>
+
+    <p>
+      The movement speed can be adjusted
+      by changing the servoInterval variable.
+      Increasing this value will make the
+      commanded movement slower.
+    </p>
+
+    <h3>6. LED Indicators</h3>
+
+    <p>
+      I created a separate function called
+      updateLEDs() to determine which LED
+      should be illuminated based on the
+      current operating state of the feeder.
+    </p>
+
+    <p>
+      The yellow LED has priority when
+      the bowl is not detected. If the
+      bowl is present, the green LED
+      indicates dispensing or gate movement,
+      while the red LED indicates that the
+      gate is commanded closed.
+    </p>
+
+    <h3>7. Automatic Closing</h3>
+
+    <p>
+      One of the most important additions
+      to the updated code is the ability
+      to automatically close the gate if
+      the food bowl is removed.
+    </p>
+
+    <p>
+      The Arduino continuously checks the
+      ultrasonic sensor. If the bowl is
+      no longer detected, the target
+      servo position is changed to the
+      closed position.
+    </p>
+
+    <p>
+      This feature is intended to reduce
+      the amount of food that could fall
+      outside the bowl.
+    </p>
+
+    <h3>8. Serial Monitor Feedback</h3>
+
+    <p>
+      I also included serial communication
+      at a baud rate of 9600 to display
+      the measured distance, bowl detection
+      status, and commanded gate position.
+    </p>
+
+    <p>
+      This will help me troubleshoot the
+      system and determine an appropriate
+      detection range for the ultrasonic
+      sensor during testing.
     </p>
 
   </section>
@@ -313,104 +1136,102 @@ void loop() {
   <!-- CONTROL ALGORITHM -->
 
   <section class="milestone-card">
-    <h2>Control Algorithm</h2>
+
+    <h2>Updated Control Algorithm</h2>
 
     <p>
-      The control algorithm determines whether the
-      sliding gate should open or close based on
-      the button input and the previously commanded
-      state of the gate.
+      The updated control algorithm allows
+      the Arduino to make decisions based
+      on both the ultrasonic sensor and
+      the push button.
     </p>
 
-    <div style="
-      max-width:400px;
-      margin:30px auto;
-      text-align:center;
-    ">
+    <div class="algorithm-box">
 
-      <div style="
-        background:#f8edf2;
-        border:2px solid #d8a0b5;
-        border-radius:12px;
-        padding:15px;
-        color:#333;
-      ">
-        <strong>START</strong><br>
-        Initialize Arduino and close gate
-      </div>
-
-      <p style="font-size:24px;">↓</p>
-
-      <div style="
-        border:2px solid #d8a0b5;
-        border-radius:12px;
-        padding:15px;
-      ">
-        <strong>INPUT</strong><br>
-        Read push button
-      </div>
-
-      <p style="font-size:24px;">↓</p>
-
-      <div style="
-        border:2px solid #d8a0b5;
-        border-radius:12px;
-        padding:15px;
-      ">
-        <strong>DECISION</strong><br>
-        Was a new button press detected?
-        <br><br>
-        No: Continue reading button
+      <div class="algorithm-step">
+        <strong>START</strong>
         <br>
-        Yes: Switch gate state
+        Initialize Arduino and command gate closed
       </div>
 
-      <p style="font-size:24px;">↓</p>
+      <div class="algorithm-arrow">↓</div>
 
-      <div style="display:flex; gap:12px;">
-
-        <div style="
-          flex:1;
-          background:#f8edf2;
-          border:2px solid #d8a0b5;
-          border-radius:12px;
-          padding:15px;
-          color:#333;
-        ">
-          <strong>OPEN</strong><br>
-          Servo rotates to 180°
-        </div>
-
-        <div style="
-          flex:1;
-          background:#f8edf2;
-          border:2px solid #d8a0b5;
-          border-radius:12px;
-          padding:15px;
-          color:#333;
-        ">
-          <strong>CLOSE</strong><br>
-          Servo rotates to 0°
-        </div>
-
+      <div class="algorithm-step">
+        <strong>READ SENSOR</strong>
+        <br>
+        Measure distance to food bowl
       </div>
 
-      <p style="font-size:24px;">↓</p>
+      <div class="algorithm-arrow">↓</div>
 
-      <div style="
-        border:2px solid #d8a0b5;
-        border-radius:12px;
-        padding:15px;
-      ">
-        <strong>REPEAT</strong><br>
-        Return to reading the button
+      <div class="algorithm-step">
+        <strong>IS THE BOWL PRESENT?</strong>
+        <br><br>
+        NO: Yellow LED ON
+        <br>
+        Command gate closed
+        <br>
+        Block dispensing
+        <br><br>
+        YES: Allow button-controlled operation
       </div>
 
-      <p>
-        <em>Flowchart of the Arduino control algorithm.</em>
-      </p>
+      <div class="algorithm-arrow">↓</div>
+
+      <div class="algorithm-step">
+        <strong>CHECK PUSH BUTTON</strong>
+        <br>
+        Detect a new, stable button press
+      </div>
+
+      <div class="algorithm-arrow">↓</div>
+
+      <div class="algorithm-step">
+        <strong>DETERMINE GATE STATE</strong>
+        <br><br>
+        Closed + bowl present:
+        <br>
+        Command gate open
+        <br><br>
+        Open:
+        <br>
+        Command gate closed
+      </div>
+
+      <div class="algorithm-arrow">↓</div>
+
+      <div class="algorithm-step">
+        <strong>UPDATE SERVO</strong>
+        <br>
+        Move toward target position
+        one degree at a time
+      </div>
+
+      <div class="algorithm-arrow">↓</div>
+
+      <div class="algorithm-step">
+        <strong>UPDATE LED INDICATORS</strong>
+        <br>
+        Red: Ready and closed
+        <br>
+        Green: Dispensing or moving
+        <br>
+        Yellow: Bowl not detected
+      </div>
+
+      <div class="algorithm-arrow">↓</div>
+
+      <div class="algorithm-step">
+        <strong>REPEAT</strong>
+        <br>
+        Continue monitoring all inputs
+      </div>
 
     </div>
+
+    <p class="figure-caption">
+      Flowchart of the updated Arduino control algorithm.
+    </p>
 
   </section>
 
@@ -418,160 +1239,136 @@ void loop() {
   <!-- MECHATRONIC SYSTEM -->
 
   <section class="milestone-card">
+
     <h2>Mechatronic System</h2>
 
     <p>
-      My project combines mechanical components,
-      electronics, and programming to create
-      a functioning food dispensing system.
+      The updated dog feeder combines
+      mechanical design, sensors, actuators,
+      electronics, and programming.
     </p>
 
-    <div style="
-      display:flex;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:center;
-      gap:12px;
-      margin:25px 0;
-      text-align:center;
-    ">
+    <table class="project-table">
 
-      <div style="
-        background:#f8edf2;
-        color:#333;
-        padding:18px;
-        border-radius:12px;
-        min-width:110px;
-      ">
-        <strong>INPUT</strong><br>
-        Push Button
-      </div>
+      <tr>
+        <th>System Element</th>
+        <th>Component</th>
+        <th>Purpose</th>
+      </tr>
 
-      <span style="font-size:24px;">→</span>
+      <tr>
+        <td>Input</td>
+        <td>Push Button</td>
+        <td>User command</td>
+      </tr>
 
-      <div style="
-        background:#f8edf2;
-        color:#333;
-        padding:18px;
-        border-radius:12px;
-        min-width:110px;
-      ">
-        <strong>CONTROLLER</strong><br>
-        Arduino
-      </div>
+      <tr>
+        <td>Sensor</td>
+        <td>Ultrasonic Sensor</td>
+        <td>Detects bowl presence</td>
+      </tr>
 
-      <span style="font-size:24px;">→</span>
+      <tr>
+        <td>Controller</td>
+        <td>Arduino</td>
+        <td>Processes inputs and makes decisions</td>
+      </tr>
 
-      <div style="
-        background:#f8edf2;
-        color:#333;
-        padding:18px;
-        border-radius:12px;
-        min-width:110px;
-      ">
-        <strong>OUTPUT</strong><br>
-        Servo Motor
-      </div>
+      <tr>
+        <td>Actuator</td>
+        <td>Servo Motor</td>
+        <td>Operates sliding gate</td>
+      </tr>
 
-      <span style="font-size:24px;">→</span>
+      <tr>
+        <td>Visual Output</td>
+        <td>LED Indicators</td>
+        <td>Displays operating status</td>
+      </tr>
 
-      <div style="
-        background:#f8edf2;
-        color:#333;
-        padding:18px;
-        border-radius:12px;
-        min-width:110px;
-      ">
-        <strong>RESPONSE</strong><br>
-        Sliding Gate
-      </div>
+      <tr>
+        <td>Mechanical System</td>
+        <td>Rack and Pinion</td>
+        <td>Converts rotation into linear motion</td>
+      </tr>
 
-    </div>
+    </table>
 
     <p>
-      The servo motor provides rotational motion,
-      which is converted into linear motion through
-      the rack-and-pinion mechanism. This allows
-      the sliding gate to move back and forth
-      underneath the food holder.
+      The servo motor provides rotational
+      motion, which is converted into
+      linear motion through the rack-and-pinion
+      mechanism. This allows the gate to
+      move back and forth underneath
+      the food holder.
     </p>
 
     <p>
-      The overall dispensing system currently
-      operates as an open-loop control system
-      because the Arduino does not receive feedback
-      confirming the actual position of the gate
-      or the amount of food dispensed.
+      The ultrasonic sensor provides
+      environmental feedback about the
+      presence of the bowl. However, the
+      gate position and amount of food
+      dispensed are not directly measured,
+      so these portions of the system
+      remain open-loop.
     </p>
 
   </section>
 
 
-  <!-- PROGRAMMING CHALLENGES -->
+  <!-- CURRENT ASSEMBLY -->
 
   <section class="milestone-card">
-    <h2>Programming Challenges</h2>
 
-    <p>
-      One of the main challenges I encountered
-      while writing the code was getting the
-      servo motor to open and close using
-      the same button.
-    </p>
-
-    <p>
-      I was able to address this by introducing
-      a Boolean variable that keeps track of
-      the commanded gate position and comparing
-      the current button state to its previous state.
-    </p>
-
-    <p>
-      Another issue I noticed was that the servo
-      motor moved faster than I wanted it to.
-      Although the mechanism was functioning,
-      I wanted the movement to be more controlled.
-    </p>
-
-    <p>
-      One potential improvement to the code would
-      be to move the servo through smaller angular
-      increments with a short delay between each
-      increment. This would allow the gate to
-      open and close more gradually.
-    </p>
-
-  </section>
-
-
-  <!-- FINAL ASSEMBLY -->
-
-  <section class="milestone-card">
     <h2>Current Assembly</h2>
 
     <p>
-      After making the necessary adjustments to
-      my original design, I was able to fully
-      assemble my dog feeder and connect the
-      servo motor and push button to the Arduino.
+      After making the necessary adjustments
+      to my original design, I was able
+      to fully assemble my dog feeder
+      and successfully operate the sliding
+      gate using the Arduino, servo motor,
+      and push button.
     </p>
 
-    <div style="text-align:center; margin:20px 0;">
+    <div class="project-images">
 
       <img
         src="https://github.com/user-attachments/assets/bec27201-0f91-4379-afa5-ee2903f97ef9"
-        alt="Fully assembled dog feeder"
-        style="width:45%; border-radius:10px;">
+        alt="Fully assembled dog feeder">
 
       <img
         src="https://github.com/user-attachments/assets/0d1df8a9-ddbc-4a4c-9c68-3e6a812c6248"
-        alt="Additional view of assembled dog feeder"
-        style="width:45%; border-radius:10px;">
+        alt="Additional view of assembled dog feeder">
+
+    </div>
+
+    <p class="figure-caption">
+      Current assembled prototype of Dixie's
+      Automatic Dog Feeder.
+    </p>
+
+    <p>
+      My next step is to integrate the
+      ultrasonic sensor and LED indicators
+      into the existing assembly without
+      significantly changing the mechanical
+      design.
+    </p>
+
+    <h3>Updated Electronics Assembly</h3>
+
+    <!-- ADD PICTURE OF UPDATED ELECTRONICS HERE -->
+
+    <div class="video-placeholder">
+
+      <strong>Updated Electronics</strong>
 
       <p>
-        <em>
-          Current assembled prototype of Dixie's Dog Feeder.
-        </em>
+        A picture of the Arduino, breadboard,
+        LEDs, ultrasonic sensor, and servo
+        motor connections will be added
+        after assembly.
       </p>
 
     </div>
@@ -582,62 +1379,119 @@ void loop() {
   <!-- TESTING -->
 
   <section class="milestone-card">
+
     <h2>Testing and Results</h2>
 
+    <h3>Initial Functional Testing</h3>
+
     <p>
-      Once the feeder was fully assembled, I tested
-      the functionality of the Arduino code and
-      dispensing mechanism using dry dog food.
+      I tested the assembled dog feeder
+      using the original push-button
+      control code and dry dog food.
     </p>
 
     <p>
-      When I pressed the button for the first time,
-      the servo motor rotated and opened the sliding
-      gate. This allowed food to fall from the
-      food holder onto the chute and into the bowl.
+      When I pressed the button, the
+      servo motor rotated and opened
+      the sliding gate. This allowed
+      food to fall from the food holder
+      onto the chute and into the bowl.
     </p>
 
     <p>
-      When I pressed the button again, the servo
-      returned to its closed position and stopped
-      the flow of food.
+      When I pressed the button again,
+      the servo motor returned to its
+      closed position and stopped the
+      flow of food.
     </p>
 
-    <table style="width:100%; border-collapse:collapse; text-align:left;">
+    <p>
+      This confirmed that the original
+      Arduino code and mechanical
+      dispensing mechanism were able
+      to work together successfully.
+    </p>
 
-      <tr style="border-bottom:2px solid #d8a0b5;">
-        <th style="padding:10px;">Test</th>
-        <th style="padding:10px;">Result</th>
+    <h3>Updated System Testing Plan</h3>
+
+    <table class="project-table">
+
+      <tr>
+        <th>Test</th>
+        <th>Expected Result</th>
+        <th>Status</th>
       </tr>
 
       <tr>
-        <td style="padding:10px;">Button input detected</td>
-        <td style="padding:10px;">Successful</td>
+        <td>Push-button input</td>
+        <td>Arduino detects button press</td>
+        <td>Successful</td>
       </tr>
 
       <tr>
-        <td style="padding:10px;">Servo motor opens gate</td>
-        <td style="padding:10px;">Successful</td>
+        <td>Servo opens gate</td>
+        <td>Food opening is uncovered</td>
+        <td>Successful</td>
       </tr>
 
       <tr>
-        <td style="padding:10px;">Food travels down chute</td>
-        <td style="padding:10px;">Successful</td>
+        <td>Servo closes gate</td>
+        <td>Food flow stops</td>
+        <td>Successful</td>
       </tr>
 
       <tr>
-        <td style="padding:10px;">Second button press closes gate</td>
-        <td style="padding:10px;">Successful</td>
+        <td>Food dispensing</td>
+        <td>Food travels down chute</td>
+        <td>Successful</td>
       </tr>
 
       <tr>
-        <td style="padding:10px;">Food flow stops</td>
-        <td style="padding:10px;">Successful</td>
+        <td>Bowl detection</td>
+        <td>Sensor detects bowl</td>
+        <td>Planned</td>
       </tr>
 
       <tr>
-        <td style="padding:10px;">Portion consistency</td>
-        <td style="padding:10px;">Further testing needed</td>
+        <td>Red LED</td>
+        <td>Illuminates when ready and closed</td>
+        <td>Planned</td>
+      </tr>
+
+      <tr>
+        <td>Green LED</td>
+        <td>Illuminates during dispensing</td>
+        <td>Planned</td>
+      </tr>
+
+      <tr>
+        <td>Yellow LED</td>
+        <td>Illuminates when bowl is missing</td>
+        <td>Planned</td>
+      </tr>
+
+      <tr>
+        <td>Missing bowl protection</td>
+        <td>Gate does not open</td>
+        <td>Planned</td>
+      </tr>
+
+      <tr>
+        <td>Bowl removal during dispensing</td>
+        <td>Gate automatically closes</td>
+        <td>Planned</td>
+      </tr>
+
+      <tr>
+        <td>Gradual servo movement</td>
+        <td>Gate moves at a controlled speed</td>
+        <td>Planned</td>
+      </tr>
+
+      <tr>
+        <td>Portion consistency</td>
+        <td>Repeatable amount of food</td>
+        <td>Further testing needed</td>
       </tr>
 
     </table>
@@ -646,94 +1500,125 @@ void loop() {
 
     <!-- ADD DEMONSTRATION VIDEO HERE -->
 
-    <div style="
-      border:2px dashed #d8a0b5;
-      border-radius:12px;
-      padding:35px;
-      text-align:center;
-      margin:20px 0;
-    ">
+    <div class="video-placeholder">
+
+      <strong>Demonstration Video</strong>
 
       <p>
-        <strong>Demonstration Video</strong>
-      </p>
-
-      <p>
-        Video showing the Arduino-controlled gate
-        opening, dispensing food, and closing
-        will be added here.
+        A video demonstrating the Arduino-controlled
+        dispensing mechanism will be added here.
       </p>
 
     </div>
 
     <!--
-    Replace the placeholder above with this video code
-    once the MP4 has been uploaded to GitHub.
 
     <div style="text-align:center;">
+
       <video autoplay muted loop playsinline controls
-        style="width:100%; max-width:500px; border-radius:12px;">
-        <source src="TEST_VIDEO.mp4" type="video/mp4">
+        style="width:100%; max-width:500px;
+        border-radius:12px;">
+
+        <source src="TEST_VIDEO.mp4"
+          type="video/mp4">
+
       </video>
+
     </div>
+
     -->
 
   </section>
 
 
-  <!-- GOAL REFLECTION -->
+  <!-- SCHEDULE REFLECTION -->
 
   <section class="milestone-card">
+
     <h2>Scheduled Goal Reflection</h2>
 
     <p>
-      My main goal for this check-in was to have
-      the mechanical components assembled and
-      the Arduino code functioning with the
-      servo motor.
+      My original goal for this check-in
+      was to have the mechanical components
+      assembled and the Arduino code
+      functioning with the servo motor.
     </p>
 
     <p>
-      I was able to meet this goal and successfully
-      demonstrate that the dispensing mechanism
-      could open and close using a single button.
+      I was able to meet this portion
+      of my goal by successfully opening
+      and closing the gate using a single
+      push button and dispensing food
+      into the bowl.
     </p>
 
     <p>
-      I am happy with the progress I have made
-      so far, especially because I was able to
-      combine the mechanical design with the
-      electronics and programming to create
-      a functioning prototype.
+      However, I still need to complete
+      the sensor integration and LED
+      indicators before my final submission.
+      I have developed the updated code
+      and selected the additional components
+      needed to accomplish this.
+    </p>
+
+    <p>
+      I am satisfied with my progress
+      because the mechanical portion
+      of my project is functioning,
+      allowing me to focus the remainder
+      of my time on the electronics,
+      programming, and testing.
     </p>
 
   </section>
 
 
-  <!-- CHANGES TO ORIGINAL PLAN -->
+  <!-- DESIGN PIVOT -->
 
   <section class="milestone-card">
+
     <h2>Changes to My Original Plan</h2>
 
     <p>
-      My original plan was to use a sensor to
-      control the dispensing mechanism. However,
-      as I progressed through the project, I
-      decided to start with a push-button-controlled
-      system so that I could focus on testing
-      the mechanical components and Arduino code.
+      My original plan was to use a
+      sensor to control the dispensing
+      mechanism. However, I decided to
+      first develop a simpler push-button
+      system to verify that the mechanical
+      components were working correctly.
     </p>
 
     <p>
-      This allowed me to troubleshoot the dispensing
-      mechanism without introducing additional
-      variables from a sensor.
+      This allowed me to troubleshoot
+      the servo motor, sliding gate,
+      and rack-and-pinion mechanism
+      before introducing additional
+      electronic components.
     </p>
 
     <p>
-      I would still like to explore incorporating
-      a sensor or real-time clock module to make
-      the feeding process more automatic.
+      Now that the mechanical system
+      is functioning, I am returning
+      to my original goal of incorporating
+      a sensor into the control algorithm.
+    </p>
+
+    <p>
+      I also decided to expand the
+      electronic system by adding three
+      LED indicators and programming
+      more gradual servo movement.
+      These additions were not part
+      of my initial mechanical testing
+      but will improve the functionality
+      of the final project.
+    </p>
+
+    <p>
+      Scheduled feeding using a real-time
+      clock will remain a stretch goal
+      rather than a requirement for
+      my current prototype.
     </p>
 
   </section>
@@ -742,55 +1627,97 @@ void loop() {
   <!-- FINAL PLAN -->
 
   <section class="milestone-card">
+
     <h2>Plan for Final Submission</h2>
 
     <p>
-      Before my final submission, I plan to
-      continue testing and improving the
-      functionality of my dog feeder.
+      Before my final submission,
+      I plan to complete the following
+      tasks to finish integrating the
+      mechanical and electronic systems.
     </p>
 
-    <ul>
-      <li>
-        Continue testing the Arduino code and
-        dispensing mechanism.
-      </li>
+    <table class="project-table">
 
-      <li>
-        Improve the speed and movement of
-        the servo motor.
-      </li>
+      <tr>
+        <th>Task</th>
+        <th>Status</th>
+      </tr>
 
-      <li>
-        Test the consistency of the amount
-        of food dispensed.
-      </li>
+      <tr>
+        <td>Complete mechanical assembly</td>
+        <td>Completed</td>
+      </tr>
 
-      <li>
-        Evaluate incorporating an additional
-        sensor or automatic feeding feature.
-      </li>
+      <tr>
+        <td>Test original servo and button code</td>
+        <td>Completed</td>
+      </tr>
 
-      <li>
-        Record a video demonstrating the
-        functionality of the feeder.
-      </li>
+      <tr>
+        <td>Develop expanded Arduino code</td>
+        <td>Draft completed</td>
+      </tr>
 
-      <li>
-        Complete my final project documentation
-        and presentation.
-      </li>
-    </ul>
+      <tr>
+        <td>Connect ultrasonic sensor</td>
+        <td>Remaining</td>
+      </tr>
+
+      <tr>
+        <td>Connect three LED indicators</td>
+        <td>Remaining</td>
+      </tr>
+
+      <tr>
+        <td>Calibrate bowl detection range</td>
+        <td>Remaining</td>
+      </tr>
+
+      <tr>
+        <td>Test updated Arduino code</td>
+        <td>Remaining</td>
+      </tr>
+
+      <tr>
+        <td>Draw final circuit diagram</td>
+        <td>Remaining</td>
+      </tr>
+
+      <tr>
+        <td>Record final demonstration video</td>
+        <td>Remaining</td>
+      </tr>
+
+      <tr>
+        <td>Complete final website documentation</td>
+        <td>Remaining</td>
+      </tr>
+
+    </table>
+
+    <h3>Future Improvements</h3>
 
     <p>
-      One improvement I would make in a future
-      iteration would be moving the servo motor
-      to the opposite side of the sliding gate
-      so that the food does not hit the motor
-      as it falls into the chute.
+      One improvement I would make
+      in a future iteration would
+      be moving the servo motor to
+      the opposite side of the sliding
+      gate so that falling food does
+      not interfere with the motor.
+    </p>
+
+    <p>
+      I would also like to incorporate
+      a real-time clock module to
+      allow the feeder to dispense
+      food at scheduled times and
+      investigate additional methods
+      of controlling portion sizes.
     </p>
 
   </section>
+
 
   <a href="index.html" class="back-link">
     ← Back to Home
@@ -800,4 +1727,3 @@ void loop() {
 
 </body>
 </html>
-
