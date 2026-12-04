@@ -40,6 +40,8 @@
       display: block;
       width: 100%;
       max-width: 500px;
+      max-height: 650px;
+      object-fit: contain;
       margin: 25px auto;
       border-radius: 12px;
     }
@@ -71,7 +73,7 @@
       color: #333;
       padding: 22px;
       border-radius: 12px;
-      overflow-x: auto;
+      overflow: auto;
       font-size: 13px;
       line-height: 1.6;
       max-height: 650px;
@@ -256,17 +258,9 @@
       into one functioning mechatronic system.
     </p>
 
-    <!-- TODO: ADD PICTURE 6 - FINAL ASSEMBLED FEEDER -->
-
-    <div class="media-placeholder">
-      INSERT FINAL ASSEMBLED FEEDER PICTURE HERE
-    </div>
-
-    <!--
     <img class="hero-image"
-         src="INSERT-IMAGE-PATH-HERE"
+         src="final-feeder.jpg"
          alt="Final assembled automated dog feeder">
-    -->
 
     <p class="figure-caption">
       Figure 1. Final assembled dog feeder with
@@ -327,8 +321,7 @@
 
     <!--
     <video class="project-video" controls playsinline>
-      <source src="INSERT-VIDEO-PATH-HERE"
-              type="video/mp4">
+      <source src="final-demo.mp4" type="video/mp4">
       Your browser does not support the video tag.
     </video>
     -->
@@ -358,7 +351,7 @@
 
     <p>
       The servo motor is connected to a pinion gear
-      that moves along a rack attached to the
+      that engages with a rack attached to the
       sliding gate. When the servo rotates, the
       gate moves and allows food to fall through
       the opening and down the chute into the bowl.
@@ -368,16 +361,8 @@
 
       <figure>
 
-        <!-- TODO: ADD PICTURE 1 - FRONT VIEW -->
-
-        <div class="media-placeholder">
-          INSERT FRONT VIEW PICTURE HERE
-        </div>
-
-        <!--
-        <img src="INSERT-IMAGE-PATH-HERE"
+        <img src="feeder-front.jpg"
              alt="Front view of dog feeder">
-        -->
 
         <figcaption class="figure-caption">
           Figure 2. Front view of the mechanical
@@ -388,16 +373,8 @@
 
       <figure>
 
-        <!-- TODO: ADD PICTURE 3 - MECHANISM -->
-
-        <div class="media-placeholder">
-          INSERT RACK-AND-PINION PICTURE HERE
-        </div>
-
-        <!--
-        <img src="INSERT-IMAGE-PATH-HERE"
+        <img src="mechanism.jpg"
              alt="Rack-and-pinion dispensing mechanism">
-        -->
 
         <figcaption class="figure-caption">
           Figure 3. Servo motor and rack-and-pinion
@@ -515,17 +492,9 @@
 
     </div>
 
-    <!-- TODO: ADD PICTURE 2 - ELECTRONICS -->
-
-    <div class="media-placeholder">
-      INSERT COMPLETE ELECTRONICS PICTURE HERE
-    </div>
-
-    <!--
     <img class="hero-image"
-         src="INSERT-IMAGE-PATH-HERE"
+         src="electronics.jpg"
          alt="Arduino and breadboard circuit">
-    -->
 
     <p class="figure-caption">
       Figure 4. Arduino and electronic components
@@ -750,17 +719,11 @@
 
     <div class="media-placeholder">
       INSERT HAND-DRAWN CIRCUIT DIAGRAM HERE
-
-      <p>
-        Arduino, push button, ultrasonic sensor,
-        servo motor, buzzer, four LEDs,
-        four 220 Ω resistors, power and ground.
-      </p>
     </div>
 
     <!--
     <img class="hero-image"
-         src="INSERT-CIRCUIT-DIAGRAM-PATH-HERE"
+         src="circuit-diagram.jpg"
          alt="Hand-drawn final circuit diagram">
     -->
 
@@ -899,17 +862,9 @@
       LED turns on.
     </p>
 
-    <!-- TODO: ADD PICTURE 4 - ULTRASONIC SENSOR -->
-
-    <div class="media-placeholder">
-      INSERT ULTRASONIC SENSOR PICTURE HERE
-    </div>
-
-    <!--
     <img class="hero-image"
-         src="INSERT-IMAGE-PATH-HERE"
+         src="sensor.jpg"
          alt="Ultrasonic sensor placement">
-    -->
 
     <p class="figure-caption">
       Figure 7. Ultrasonic sensor positioned
@@ -966,17 +921,9 @@
 
     </div>
 
-    <!-- TODO: ADD PICTURE 5 - LED INDICATORS -->
-
-    <div class="media-placeholder">
-      INSERT LED INDICATOR PICTURE HERE
-    </div>
-
-    <!--
     <img class="hero-image"
-         src="INSERT-IMAGE-PATH-HERE"
+         src="leds.jpg"
          alt="Four LEDs and current-limiting resistors">
-    -->
 
     <p class="figure-caption">
       Figure 8. Four LED indicators connected
@@ -1001,8 +948,9 @@
     </p>
 
     <p>
-      Once the gate opens, food is released for
-      approximately three seconds before the
+      Once the gate is fully open, the normal
+      dispensing cycle allows food to be released
+      for approximately three seconds before the
       gate automatically closes.
     </p>
 
