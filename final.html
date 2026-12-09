@@ -1647,6 +1647,168 @@ void loop() {
 
   </section>
 
+  <h2>Research and Design Inspiration</h2>
+
+<p>
+    Additional research was conducted to better understand
+    the mechanical and electrical systems used in automatic
+    pet feeders and how they relate to my final design.
+</p>
+
+<details style="margin: 20px 0; padding: 15px;
+                border: 1px solid #ccc; border-radius: 8px;">
+
+    <summary style="cursor: pointer; font-weight: bold;">
+        Click to View Research and References
+    </summary>
+
+    <h3>Existing Automatic Pet Feeders</h3>
+
+    <p>
+        Automatic pet feeders use several different methods
+        to dispense food, including rotating mechanisms,
+        sliding gates, and gravity-fed systems. Some designs
+        operate on a timer, while others use sensors to
+        determine when food should be dispensed.
+        My design uses gravity to move the food from the
+        container through a controlled opening and down
+        a slide into the dog bowl. This keeps the mechanical
+        system relatively simple while still allowing
+        electronic control.
+    </p>
+
+    <h3>Rack and Pinion Mechanism</h3>
+
+    <p>
+        A rack and pinion mechanism converts rotational
+        motion into linear motion. This allows the rotation
+        of the servo motor to move the sliding gate back
+        and forth. This mechanism works well for my design
+        because the food opening can be controlled without
+        requiring a separate linear actuator.
+    </p>
+
+    <p>
+        The linear displacement of the rack can be
+        calculated using the following equation:
+    </p>
+
+    <p style="text-align: center; font-size: 18px;">
+        <strong>s = r&theta;</strong>
+    </p>
+
+    <p>
+        Where s is the linear displacement, r is the pitch
+        radius of the pinion gear, and &theta; is the
+        angular displacement in radians.
+    </p>
+
+    <h3>Servo Motor Selection</h3>
+
+    <p>
+        Servo motors are useful in applications that require
+        controlled angular positioning. Unlike a standard
+        DC motor, a positional servo can be commanded to
+        move to a specific angle. This makes it a good
+        option for opening and closing the sliding gate
+        consistently. The Arduino controls the servo
+        position throughout the feeding cycle.
+    </p>
+
+    <h3>Ultrasonic Sensor</h3>
+
+    <p>
+        An ultrasonic sensor measures distance by sending
+        out a sound wave and measuring how long it takes
+        for the reflected wave to return. In my project,
+        this sensor is used to detect whether the dog is
+        near the feeder.
+    </p>
+
+    <p style="text-align: center; font-size: 18px;">
+        <strong>d = vt / 2</strong>
+    </p>
+
+    <p>
+        Where d is the measured distance, v is the speed
+        of sound, and t is the total travel time of the
+        sound wave. The value is divided by two because
+        the sound travels to the object and back.
+    </p>
+
+    <h3>Arduino and Control Logic</h3>
+
+    <p>
+        Arduino-based systems allow sensors, actuators,
+        and user inputs to work together through a single
+        controller. My design uses a push button to begin
+        the feeding cycle, a servo motor to control the
+        gate, an ultrasonic sensor to detect the dog,
+        and LEDs to communicate the current operating
+        status.
+    </p>
+
+    <p>
+        The five-second timer also prevents the system
+        from immediately completing the feeding cycle
+        if the dog briefly moves away from the sensor.
+        This makes the system more practical for normal
+        feeding behavior.
+    </p>
+
+    <h3>Design Comparison</h3>
+
+    <p>
+        Compared to feeders that operate entirely on a
+        preset schedule, my design combines manual
+        activation with automatic sensing and control.
+        The combination of a gravity-fed container,
+        rack and pinion mechanism, and electronic
+        components demonstrates how mechanical and
+        electrical systems can work together to solve
+        an everyday problem.
+    </p>
+
+    <h3>Research References</h3>
+
+    <ol>
+        <li>
+            <a href="https://projecthub.arduino.cc/Arduino_Genuino/pet-feeder-b81d81"
+               target="_blank">
+                Arduino Project Hub - Pet Feeder
+            </a>
+        </li>
+
+        <li>
+            <a href="https://github.com/YardenRahmani/Dog-Food-Dispenser"
+               target="_blank">
+                Arduino-Based Dog Food Dispenser
+            </a>
+        </li>
+
+        <li>
+            <a href="https://docs.arduino.cc/libraries/servo/"
+               target="_blank">
+                Arduino Servo Library
+            </a>
+        </li>
+
+        <li>
+            <a href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/"
+               target="_blank">
+                Arduino PulseIn Function
+            </a>
+        </li>
+
+        <li>
+            <a href="https://en.wikipedia.org/wiki/Rack_and_pinion"
+               target="_blank">
+                Rack and Pinion Mechanism
+            </a>
+        </li>
+    </ol>
+
+</details>
 
   <!-- REFERENCES -->
 
